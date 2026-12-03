@@ -30,6 +30,10 @@ class client{
             }
         }
         void sendPackets(){
+                    if(packetQueue.empty()){
+                        cout << "No packets to send." << endl;
+                        return;
+                    }
                 while (!packetQueue.empty()) {
                     Packet packet = packetQueue.front();
                     cout << "Sending Packet ID: " << packet.PacketID << endl;
@@ -44,6 +48,17 @@ class client{
 
 class host{
     public:
+            queue<Packet> receivedQueue;
+
+            void receivePackets(Packet packet){
+                cout << "Received Packet ID: " << packet.PacketID << endl;
+                cout << "Source IP: " << packet.SourceIP << endl;
+                cout << "Destination IP: " << packet.DestinationIP << endl;
+                cout << "Payload: " << packet.Payload << endl;
+                cout << "Sequence Number: " << packet.sequenceNumber << endl;
+                receivedQueue.push(packet);
+            }
+            
         void receivePackets(queue<Packet> packetQueue){
             while (!packetQueue.empty()) {
                 Packet packet = packetQueue.front();
