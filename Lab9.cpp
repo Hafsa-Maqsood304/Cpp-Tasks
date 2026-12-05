@@ -136,6 +136,135 @@ void PostorderTwoStacks(Node* root) {
         s2.pop();
     }
 }
+//Lab 10: Implementing BST operations
+//Task#1 Implementing insertion in BST
+void InsertDataInBST(Node* &root, int data) {
+    if (root == nullptr) {
+        root = create(data);
+        return;
+    }
+    if (data < root->data) {
+        if(root->left == nullptr) {
+            root->left = create(data);
+        } else {
+            InsertDataInBST(root->left, data);
+        }
+    } else if (data > root->data) {
+        if(root->right == nullptr) {
+            root->right = create(data);
+        } else {
+            InsertDataInBST(root->right, data);
+        }
+    }
+}
+//Task#2 Implementing deletion in BST
+/*All three cases of deletion are handled
+1. Node to be deleted has no children (leaf node)
+2. Node to be deleted has one child
+3. Node to be deleted has two children
+*/
+int DeleteData(Node* &root, int data) {
+    if (root == nullptr) {
+        cout << "Data not found in the tree." << endl;
+        return -1; // Data not found
+    }
+    if (data < root->data) {
+        return DeleteData(root->left, data);
+    } else if (data > root->data) {
+        return DeleteData(root->right, data);
+    } else {
+        // Node to be deleted found
+        if (root->left == nullptr && root->right == nullptr) {
+            delete root;
+            root = nullptr;
+            return 0; // Node deleted successfully
+        } else if (root->left == nullptr) {
+            Node* temp = root;
+            root = root->right;
+            delete temp;
+            return 0; // Node deleted successfully
+        } else if (root->right == nullptr) {
+            Node* temp = root;
+            root = root->left;
+            delete temp;
+            return 0; // Node deleted successfully
+        } else {
+            // Node with two children
+            Node* successor = root->right;
+            while (successor->left != nullptr) {
+                successor = successor->left;
+            }
+            root->data = successor->data; // Copy successor's data to current node
+            return DeleteData(root->right, successor->data); // Delete the successor node
+        }
+    }
+}
+//Task#3 Implementing search in BST
+void SearchData(Node* root, int data) {
+    if (root == nullptr) {
+        cout << "Data not found in the tree." << endl;
+        return;
+    }
+    if (data < root->data) {
+        SearchData(root->left, data);
+    } else if (data > root->data) {
+        SearchData(root->right, data);
+    }else if (data == root->data) {
+        cout << "Data found in the tree." << endl;
+    } else {
+        cout << "Data found in the tree." << endl;
+    }
+}
+//Task#4 Implementing inorder recursive traversal in BST
+void InorderTraversal(Node* root) {
+    if (root == nullptr) {
+        return;
+    }
+    InorderTraversal(root->left);
+    cout << root->data << " ";
+    InorderTraversal(root->right);
+}
+//Task#5 Implementing preorder recursive traversal in BST
+void PreorderTraversal(Node* root) {
+    if (root == nullptr) {
+        return;
+    }
+    cout << root->data << " ";
+    PreorderTraversal(root->left);
+    PreorderTraversal(root->right);
+}
+//Task#6 Implementing postorder recursive traversal in BST
+void PostorderTraversal(Node* root) {
+    if (root == nullptr) {
+        return;
+    }
+    PostorderTraversal(root->left);
+    PostorderTraversal(root->right);
+    cout << root->data << " ";
+}
+//Task#7 finding minimum values in BST
+int FindMin(Node* root) {
+    if (root == nullptr) {
+        cout << "Tree is empty." << endl;
+        return -1;
+    }
+    while (root->left != nullptr) {
+        root = root->left;
+    }
+    return root->data;
+}
+//Task#8 finding maximum values in BST
+int FindMax(Node* root) {
+    if (root == nullptr) {
+        cout << "Tree is empty." << endl;
+        return -1;
+    }
+    while (root->right != nullptr) {
+        root = root->right;
+    }
+    return root->data;
+}
+
 int main() 
 {
  Node* root = NULL;  
@@ -154,5 +283,8 @@ int main()
     Postorder(root);
     cout << "\nPostorder Traversal (Two Stacks): ";
     PostorderTwoStacks(root);
+    
+    cout << "\nMinimum value in BST: " << FindMin(root) << endl;
+    cout << "\nMaximum value in BST: " << FindMax(root) << endl;
   return 0;
 }
