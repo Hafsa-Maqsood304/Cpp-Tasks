@@ -60,6 +60,40 @@ void MergeSort(int arr[], int beg,int mid,int end){
 
     }
 }
+void SelectionSort(int arr[], int size){
+    for(int i=0; i<size-1;i++){
+        int min=i;
+        for(int j=i+1;j<size;j++){
+            if(arr[j]<arr[min]){
+                min=j;
+            }
+        }
+        if(min!=i){
+            int temp=arr[i];
+            arr[i]=arr[min];
+            arr[min]=temp;
+        }
+    }
+}
+void QuickSort(int arr[], int beg, int end){
+    if(beg<end){
+        int pivot=arr[end];
+        int i=beg-1;
+        for(int j=beg;j<end;j++){
+            if(arr[j]<pivot){
+                i++;
+                int temp=arr[i];
+                arr[i]=arr[j];
+                arr[j]=temp;
+            }
+        }
+        int temp=arr[i+1];
+        arr[i+1]=arr[end];
+        arr[end]=temp;
+        QuickSort(arr,beg,i);
+        QuickSort(arr,i+2,end);
+    }
+}
 int main(){
     int arr[10]={10,78,34,11,32,76.45,87,55,39};
     int arr1[10]={10,78,34,11,32,76.45,87,55,39};
